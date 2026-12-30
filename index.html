@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ASCII Art Gallery</title>
-<meta name="description" content="A gallery of animations and pictures drawn entirely with text characters">
+<meta name="description" content="Small animations and pictures made only out of text characters">
 <style>
   :root {
     --bg: #07090f; --panel: #0c1019; --line: rgba(150, 165, 195, .16);
@@ -68,29 +68,29 @@
  / _ \\__ \ (__ | | | |   / _ \|   / | |   | (_ |/ _ \| |__| |__| _||   / \ V /
 /_/ \_\___/\___|___|___| /_/ \_\_|_\ |_|    \___/_/ \_\____|____|___|_|_\  |_|
 </pre>
-    <p>Animations and pictures drawn entirely with text characters. Open a card to watch it full screen, or hit "Copy" on any text art to paste it anywhere.</p>
+    <p>Small animations and pictures made only out of text characters. Click a card to open it full screen. The text pieces have a copy button if you want to paste one somewhere.</p>
   </header>
 
   <h2>Animations</h2>
   <div class="grid" id="anims"></div>
 
-  <h2>Text Art</h2>
+  <h2>Text art</h2>
   <div class="grid" id="texts"></div>
 
   <footer>
-    Everything runs on plain HTML, CSS and JavaScript. The source is on
+    It's all plain HTML, CSS and JavaScript. The source is on
     <a href="https://github.com/0x67696e/ascii-art-gallery">GitHub</a>.
   </footer>
 </div>
 
 <script>
 const ANIMS = [
-  { file: "christmas-tree", title: "Christmas Tree", desc: "A 3D tree of 30,000 points that conjures itself into being. Twinkling lights, falling snow; drag to spin." },
-  { file: "donut",          title: "Spinning Donut", desc: "A spinning donut whose characters change with the light." },
-  { file: "fire",           title: "Campfire",       desc: "A flickering fire: heat rises, drifts and cools." },
-  { file: "rain",           title: "Digital Rain",   desc: "Falling streams of glyphs with glowing heads and fading trails." },
-  { file: "plasma",         title: "Plasma",         desc: "Four overlapping waves in slowly shifting colors." },
-  { file: "warp",           title: "Warp Speed",     desc: "Punch through the stars at warp speed." },
+  { file: "christmas-tree", title: "Christmas Tree", desc: "A 3D Christmas tree made of about 30,000 points. It builds itself when the page opens, and you can drag to spin it." },
+  { file: "donut",          title: "Spinning Donut", desc: "A spinning donut. Each character depends on how much light hits that spot." },
+  { file: "fire",           title: "Campfire",       desc: "A campfire. Heat drifts up from the bottom and cools on the way." },
+  { file: "rain",           title: "Digital Rain",   desc: "Columns of random characters falling down the screen." },
+  { file: "plasma",         title: "Plasma",         desc: "Four sine waves added together and turned into characters and colors." },
+  { file: "warp",           title: "Warp Speed",     desc: "Stars rushing past, as if you're flying at warp speed." },
 ];
 
 const TEXTS = [
