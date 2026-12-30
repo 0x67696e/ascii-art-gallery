@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -220,7 +220,7 @@ let introStart = 0.25, burstDone = false, nowT = 0;
 function replay(){ introStart = nowT; burstDone = false; SPARKS = []; }
 if (!EMBED) {
   const rb = document.createElement('button');
-  rb.className = 'replay'; rb.type = 'button'; rb.textContent = '↻ もう一度';
+  rb.className = 'replay'; rb.type = 'button'; rb.textContent = '↻ Replay';
   rb.addEventListener('click', replay);
   document.body.appendChild(rb);
 }

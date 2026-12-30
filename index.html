@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ASCII Art Gallery</title>
-<meta name="description" content="文字だけで描いたアニメーションと絵のギャラリー">
+<meta name="description" content="A gallery of animations and pictures drawn entirely with text characters">
 <style>
   :root {
     --bg: #07090f; --panel: #0c1019; --line: rgba(150, 165, 195, .16);
@@ -68,7 +68,7 @@
  / _ \\__ \ (__ | | | |   / _ \|   / | |   | (_ |/ _ \| |__| |__| _||   / \ V /
 /_/ \_\___/\___|___|___| /_/ \_\_|_\ |_|    \___/_/ \_\____|____|___|_|_\  |_|
 </pre>
-    <p>文字だけで描いたアニメーションと絵のギャラリーです。カードを開くと全画面で動きます。テキストアートは「コピー」でそのまま貼り付けられます。</p>
+    <p>Animations and pictures drawn entirely with text characters. Open a card to watch it full screen, or hit "Copy" on any text art to paste it anywhere.</p>
   </header>
 
   <h2>Animations</h2>
@@ -78,19 +78,19 @@
   <div class="grid" id="texts"></div>
 
   <footer>
-    すべて HTML / CSS / JavaScript だけで動いています。ソースは
-    <a href="https://github.com/0x67696e/ascii-art-gallery">GitHub</a> にあります。
+    Everything runs on plain HTML, CSS and JavaScript. The source is on
+    <a href="https://github.com/0x67696e/ascii-art-gallery">GitHub</a>.
   </footer>
 </div>
 
 <script>
 const ANIMS = [
-  { file: "christmas-tree", title: "Christmas Tree", desc: "3万個の点で作った立体のツリー。電球がまたたき、雪が降ります。ドラッグで回転。" },
-  { file: "donut",          title: "Spinning Donut", desc: "回転するドーナツ。光の当たり方で文字が変わります。" },
-  { file: "fire",           title: "Campfire",       desc: "熱が上へ広がって冷えていく、ゆらめく焚き火。" },
-  { file: "rain",           title: "Digital Rain",   desc: "降り注ぐ文字の雨。先頭が光り、尾を引いて消えます。" },
-  { file: "plasma",         title: "Plasma",         desc: "4つの波を重ねた、色の移ろうプラズマ模様。" },
-  { file: "warp",           title: "Warp Speed",     desc: "星のあいだをワープで突き抜けます。" },
+  { file: "christmas-tree", title: "Christmas Tree", desc: "A 3D tree of 30,000 points that conjures itself into being. Twinkling lights, falling snow; drag to spin." },
+  { file: "donut",          title: "Spinning Donut", desc: "A spinning donut whose characters change with the light." },
+  { file: "fire",           title: "Campfire",       desc: "A flickering fire: heat rises, drifts and cools." },
+  { file: "rain",           title: "Digital Rain",   desc: "Falling streams of glyphs with glowing heads and fading trails." },
+  { file: "plasma",         title: "Plasma",         desc: "Four overlapping waves in slowly shifting colors." },
+  { file: "warp",           title: "Warp Speed",     desc: "Punch through the stars at warp speed." },
 ];
 
 const TEXTS = [
@@ -204,11 +204,11 @@ for (const t of TEXTS) {
   const card = el("div", "card text-card");
   const pre = el("pre", "art", art);
   const meta = el("div", "meta"), row = el("div", "row");
-  const btn = el("button", "copy", "コピー"); btn.type = "button";
+  const btn = el("button", "copy", "Copy"); btn.type = "button";
   btn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(art); btn.textContent = "コピーしました"; }
-    catch (_) { btn.textContent = "コピーできませんでした"; }
-    setTimeout(() => (btn.textContent = "コピー"), 1600);
+    try { await navigator.clipboard.writeText(art); btn.textContent = "Copied!"; }
+    catch (_) { btn.textContent = "Copy failed"; }
+    setTimeout(() => (btn.textContent = "Copy"), 1600);
   });
   row.append(el("h3", null, t.title), btn); meta.append(row);
   card.append(pre, meta); texts.append(card);
