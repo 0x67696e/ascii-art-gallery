@@ -5,77 +5,107 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ASCII Art Gallery</title>
 <meta name="description" content="Small animations and pictures made only out of text characters">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
+  /* A gallery wall: pieces hang as dark screens, each with a small wall label. */
   :root {
-    --bg: #07090f; --panel: #0c1019; --line: rgba(150, 165, 195, .16);
-    --text: #d4dbea; --muted: #7d879c; --accent: #ffc35a;
+    --wall: #e3e4df;       /* cool grey gallery wall */
+    --wall-deep: #d4d5cf;
+    --ink: #26282b;        /* label text and printed art */
+    --muted: #686b70;
+    --screen: #05070d;     /* matches the pieces' own night sky */
+    --gold: #a8791f;       /* from the tree's star; only for focus and links */
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
     --mono: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
   }
   * { box-sizing: border-box; }
-  html { background: var(--bg); }
-  body {
-    margin: 0; color: var(--text);
-    font: 15px/1.7 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
-  }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-  header { padding: 56px 0 28px; }
-  .logo {
-    margin: 0; font: 600 clamp(6px, 1.25vw, 13px)/1.15 var(--mono);
-    color: var(--accent); white-space: pre; overflow: hidden;
-    text-shadow: 0 0 18px rgba(255, 195, 90, .35);
-  }
-  header p { color: var(--muted); margin: 18px 0 0; max-width: 46em; }
-  h2 {
-    font: 600 13px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
-    color: var(--muted); margin: 44px 0 16px; display: flex; align-items: center; gap: 12px;
-  }
-  h2::after { content: ""; flex: 1; border-top: 1px dashed var(--line); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; align-items: start; }
+  html { background: var(--wall); }
+  body { margin: 0; color: var(--ink); font: 17px/1.6 var(--serif); }
+  a { color: inherit; text-decoration-color: var(--gold); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 
-  .card {
-    display: block; text-decoration: none; color: inherit;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
-    transition: transform .2s ease, border-color .2s ease;
+  .wall { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 64px 0 48px; max-width: 62ch; }
+  .logo { margin: 0 0 20px; font: 600 clamp(5.5px, 1.05vw, 11.5px)/1.12 var(--mono); color: var(--ink); white-space: pre; overflow: hidden; }
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  header p { margin: 0; font-size: 19px; line-height: 1.55; }
+
+  /* screens */
+  .screen {
+    display: block; position: relative; background: var(--screen); border-radius: 3px; overflow: hidden;
+    box-shadow: 0 1px 0 rgba(255,255,255,.55), 0 22px 30px -22px rgba(20,22,26,.55);
   }
-  a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: rgba(255, 195, 90, .45); outline: none; }
-  .screen { position: relative; aspect-ratio: 4 / 3; background: #04060b; }
   .screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
-  .meta { padding: 12px 16px 14px; border-top: 1px solid var(--line); }
-  .meta h3 { margin: 0; font: 600 15px/1.4 var(--mono); }
-  .meta p { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 
-  .text-card .art {
-    margin: 0; padding: 18px 14px; height: 250px; display: grid; place-items: center;
-    font: 12px/1.25 var(--mono); color: #c9d4ea; white-space: pre; overflow: hidden;
-    background: #04060b;
-  }
-  .text-card .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  /* wall labels */
+  .label { margin-top: 14px; max-width: 46ch; font-size: 15px; line-height: 1.5; }
+  .label .name { font-weight: 600; }
+  .label .name a { text-decoration: none; }
+  .label .name a:hover { text-decoration: underline; }
+  .label .year { color: var(--muted); }
+  .label p { margin: 2px 0 0; color: var(--muted); }
+
+  /* the featured piece hangs big, with its label beside it on wide screens */
+  .feature { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; align-items: end; margin-bottom: 88px; }
+  .feature .screen { aspect-ratio: 16 / 10; }
+  .feature .label { margin: 0 0 6px; }
+
+  h2 { font: 400 26px/1.2 var(--serif); margin: 0 0 28px; }
+
+  /* the rest hang two to a row, staggered like a real hang */
+  .hang { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; row-gap: 64px; margin-bottom: 104px; }
+  .hang .piece:nth-child(even) { margin-top: 72px; }
+  .hang .screen { aspect-ratio: 4 / 3; }
+
+  /* text art is printed straight onto the wall */
+  .prints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 40px; align-items: start; margin-bottom: 96px; }
+  .prints pre { margin: 0; font: 12px/1.22 var(--mono); color: var(--ink); white-space: pre; overflow: hidden; }
+  .prints .label { display: flex; align-items: baseline; gap: 14px; }
   .copy {
-    font: 12px var(--mono); color: var(--text); background: transparent; cursor: pointer;
-    border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px;
+    font: inherit; font-size: 14px; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer;
+    text-decoration: underline; text-decoration-color: var(--wall-deep); text-underline-offset: 3px;
   }
-  .copy:hover { border-color: var(--accent); color: var(--accent); }
-  footer { color: var(--muted); font-size: 13px; padding: 48px 0 56px; }
-  footer a { color: var(--text); }
+  .copy:hover { color: var(--ink); text-decoration-color: var(--gold); }
+
+  footer { border-top: 1px solid var(--wall-deep); padding: 22px 0 56px; color: var(--muted); font-size: 15px; }
+
+  @media (max-width: 820px) {
+    body { font-size: 16px; }
+    header { padding: 40px 0 32px; }
+    header p { font-size: 17px; }
+    .feature { grid-template-columns: 1fr; gap: 0; margin-bottom: 56px; }
+    .feature .screen { aspect-ratio: 4 / 5; }
+    .feature .label { margin: 14px 0 0; }
+    .hang { grid-template-columns: 1fr; row-gap: 44px; margin-bottom: 72px; }
+    .hang .piece:nth-child(even) { margin-top: 0; }
+    .prints { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+  }
+  @media (max-width: 480px) { .prints { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wall">
   <header>
-<pre class="logo" aria-label="ASCII ART GALLERY">
+    <h1>ASCII Art Gallery</h1>
+<pre class="logo" aria-hidden="true">
    _   ___  ___ ___ ___     _   ___ _____    ___   _   _    _    ___ ___ __   __
   /_\ / __|/ __|_ _|_ _|   /_\ | _ \_   _|  / __| /_\ | |  | |  | __| _ \\ \ / /
  / _ \\__ \ (__ | | | |   / _ \|   / | |   | (_ |/ _ \| |__| |__| _||   / \ V /
 /_/ \_\___/\___|___|___| /_/ \_\_|_\ |_|    \___/_/ \_\____|____|___|_|_\  |_|
 </pre>
-    <p>Small animations and pictures made only out of text characters. Click a card to open it full screen. The text pieces have a copy button if you want to paste one somewhere.</p>
+    <p>Small animations and pictures made only out of text characters. Click a piece to open it full screen. The text pieces have a copy button if you want to paste one somewhere.</p>
   </header>
 
+  <section class="feature" id="feature" aria-label="Featured piece"></section>
+
   <h2>Animations</h2>
-  <div class="grid" id="anims"></div>
+  <div class="hang" id="anims"></div>
 
   <h2>Text art</h2>
-  <div class="grid" id="texts"></div>
+  <div class="prints" id="texts"></div>
 
   <footer>
     It's all plain HTML, CSS and JavaScript. The source is on
@@ -172,60 +202,79 @@ const TEXTS = [
   TEXTS.find(t => t.title === "Mandelbrot").art = "\n" + lines.join("\n");
 })();
 
+const YEAR = 2026;
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 
-const anims = document.getElementById("anims");
-for (const a of ANIMS) {
-  const card = el("a", "card"); card.href = `pieces/${a.file}.html`;
-  const screen = el("div", "screen");
+function piece(a) {
+  const href = `pieces/${a.file}.html`;
+  const wrap = el("div", "piece");
+  const screen = el("a", "screen"); screen.href = href;
+  screen.setAttribute("aria-label", `Open ${a.title} full screen`);
   const frame = el("iframe"); frame.dataset.src = `pieces/${a.file}.html?embed`;
   frame.title = a.title; frame.tabIndex = -1; frame.setAttribute("aria-hidden", "true");
   screen.append(frame);
-  const meta = el("div", "meta"); meta.append(el("h3", null, a.title), el("p", null, a.desc));
-  card.append(screen, meta); anims.append(card);
+  const label = el("div", "label");
+  const name = el("div");
+  const n = el("span", "name"); const link = el("a", null, a.title); link.href = href; n.append(link);
+  name.append(n, document.createTextNode(", "), el("span", "year", String(YEAR)));
+  label.append(name, el("p", null, a.desc));
+  return { wrap, screen, label };
 }
 
+// the tree hangs on its own, the rest hang two to a row
+const [first, ...rest] = ANIMS;
+{ const p = piece(first); document.getElementById("feature").append(p.screen, p.label); }
+const hang = document.getElementById("anims");
+for (const a of rest) { const p = piece(a); p.wrap.append(p.screen, p.label); hang.append(p.wrap); }
+
 // load a preview only when it scrolls into view, and pause it when it leaves
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const send = (f, play) => { try { f.contentWindow && f.contentWindow.postMessage({ play }, "*"); } catch (_) {} };
 const io = new IntersectionObserver(entries => {
   for (const e of entries) {
     const f = e.target;
     if (e.isIntersecting && !f.src) f.src = f.dataset.src;
-    try { f.contentWindow && f.contentWindow.postMessage({ play: e.isIntersecting }, "*"); } catch (_) {}
+    send(f, e.isIntersecting && !still);
   }
 }, { rootMargin: "120px" });
-document.querySelectorAll("#anims iframe").forEach(f => {
+document.querySelectorAll("iframe[data-src]").forEach(f => {
   io.observe(f);
-  f.addEventListener("load", () => { const r = f.getBoundingClientRect(); f.contentWindow.postMessage({ play: r.bottom > 0 && r.top < innerHeight }, "*"); });
+  f.addEventListener("load", () => {
+    const r = f.getBoundingClientRect(), visible = r.bottom > 0 && r.top < innerHeight;
+    send(f, visible);
+    if (still) setTimeout(() => send(f, false), 1200);   // show a frame, then hold still
+  });
 });
 
+// text art, printed on the wall
 const texts = document.getElementById("texts");
 for (const t of TEXTS) {
   const art = t.art.replace(/^\n/, "");
-  const card = el("div", "card text-card");
-  const pre = el("pre", "art", art);
-  const meta = el("div", "meta"), row = el("div", "row");
+  const wrap = el("figure", "print"); wrap.style.margin = "0";
+  const pre = el("pre", null, art);
+  const label = el("figcaption", "label");
   const btn = el("button", "copy", "Copy"); btn.type = "button";
+  btn.setAttribute("aria-label", `Copy ${t.title}`);
   btn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(art); btn.textContent = "Copied!"; }
-    catch (_) { btn.textContent = "Copy failed"; }
-    setTimeout(() => (btn.textContent = "Copy"), 1600);
+    try { await navigator.clipboard.writeText(art); btn.textContent = "Copied"; }
+    catch (_) { btn.textContent = "Copy failed, select the text instead"; }
+    setTimeout(() => (btn.textContent = "Copy"), 1800);
   });
-  row.append(el("h3", null, t.title), btn); meta.append(row);
-  card.append(pre, meta); texts.append(card);
+  label.append(el("span", "name", t.title), btn);
+  wrap.append(pre, label); texts.append(wrap);
 }
 
-// shrink each text art so its longest line fits the card
+// shrink each print so its longest line fits its column
 function fitArt() {
-  document.querySelectorAll(".text-card .art").forEach(pre => {
-    const lines = pre.textContent.split("\n");
-    const cols = Math.max(...lines.map(l => l.length)), rowsN = lines.length;
-    const w = pre.clientWidth - 28, h = pre.clientHeight - 36;
-    const size = Math.min(12, w / (cols * 0.61), h / (rowsN * 1.25));
-    pre.style.fontSize = size.toFixed(2) + "px";
+  document.querySelectorAll(".prints pre").forEach(pre => {
+    const cols = Math.max(...pre.textContent.split("\n").map(l => l.length));
+    const w = pre.parentElement.clientWidth;
+    pre.style.fontSize = Math.min(13, w / (cols * 0.61)).toFixed(2) + "px";
   });
 }
 fitArt();
 addEventListener("resize", fitArt);
+document.fonts && document.fonts.ready.then(fitArt);
 </script>
 </body>
 </html>
